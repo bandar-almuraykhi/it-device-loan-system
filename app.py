@@ -1,10 +1,23 @@
-# Import Flask Components
+# Import Required Modules
+import os
 from flask import Flask, jsonify
+from dotenv import load_dotenv
+from routes.auth import auth_bp
+
+
+# Load Environment Variables
+load_dotenv()
 
 
 # Create a Flask Application
 app = Flask(__name__)
 
+
+# Configure Secret Key
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+
+# Register Authentication Blueprint
+app.register_blueprint(auth_bp)
 
 # Home Route
 @app.route("/", methods=["GET"])
