@@ -3,6 +3,7 @@ import os
 from flask import Flask, jsonify
 from dotenv import load_dotenv
 from routes.auth import auth_bp
+from routes.devices import devices_bp
 
 
 # Load Environment Variables
@@ -18,6 +19,7 @@ app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 
 # Register Authentication Blueprint
 app.register_blueprint(auth_bp)
+app.register_blueprint(devices_bp)
 
 # Home Route
 @app.route("/", methods=["GET"])
