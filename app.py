@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from routes.auth import auth_bp
 from routes.devices import devices_bp
 from routes.movements import movements_bp
+from routes.requests import requests_bp
 
 
 # Load Environment Variables
@@ -22,6 +23,7 @@ app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 app.register_blueprint(auth_bp)
 app.register_blueprint(devices_bp)
 app.register_blueprint(movements_bp)
+app.register_blueprint(requests_bp)
 
 # Home Route
 @app.route("/", methods=["GET"])
