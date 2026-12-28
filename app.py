@@ -7,6 +7,7 @@ from routes.devices import devices_bp
 from routes.movements import movements_bp
 from routes.requests import requests_bp
 from routes.it_officer import it_officer_bp
+from routes.signatures import signatures_bp
 
 
 # Load Environment Variables
@@ -26,6 +27,7 @@ app.register_blueprint(devices_bp)
 app.register_blueprint(movements_bp)
 app.register_blueprint(requests_bp)
 app.register_blueprint(it_officer_bp)
+app.register_blueprint(signatures_bp)
 
 # Home Route
 @app.route("/", methods=["GET"])
