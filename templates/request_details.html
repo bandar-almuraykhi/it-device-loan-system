@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Request Details{% endblock %}
+
+{% block content %}
+
+<h1>Request Details #{{ request_id }}</h1>
+
+<a href="{{ url_for('pages.home') }}" class="btn btn-secondary">
+    Back to Dashboard
+</a>
+
+<br><br>
+
+<div id="pageMessage" class="hidden"></div>
+
+<!-- Request Information -->
+<section class="card">
+
+    <h2>Request Information</h2>
+
+    <div class="table-container">
+
+        <table>
+            <tbody>
+                <tr>
+                    <th>Request ID</th>
+                    <td id="requestId"></td>
+                </tr>
+                <tr>
+                    <th>Department</th>
+                    <td id="departmentName"></td>
+                </tr>
+                <tr>
+                    <th>Requested By</th>
+                    <td id="requestedBy"></td>
+                </tr>
+                <tr>
+                    <th>Request Type</th>
+                    <td id="requestType"></td>
+                </tr>
+                <tr>
+                    <th>Device</th>
+                    <td id="deviceModel"></td>
+                </tr>
+                <tr>
+                    <th>Category</th>
+                    <td id="deviceCategory"></td>
+                </tr>
+                <tr>
+                    <th>Quantity</th>
+                    <td id="requestQuantity"></td>
+                </tr>
+                <tr>
+                    <th>Description</th>
+                    <td id="requestDescription"></td>
+                </tr>
+                <tr>
+                    <th>Status</th>
+                    <td id="requestStatus"></td>
+                </tr>
+                <tr>
+                    <th>Rejection Reason</th>
+                    <td id="rejectionReason"></td>
+                </tr>
+                <tr>
+                    <th>Created At</th>
+                    <td id="createdAt"></td>
+                </tr>
+                <tr>
+                    <th>Updated At</th>
+                    <td id="updatedAt"></td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Request History -->
+<section class="card">
+
+    <h2>Request History</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Old Status</th>
+                    <th>New Status</th>
+                    <th>Changed By</th>
+                    <th>Notes</th>
+                    <th>Changed At</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTableBody"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Saved Signature -->
+<section id="signatureSection" class="card">
+
+    <h2>Handover Signature</h2>
+
+    <p id="signatureStatus">No signature available.</p>
+
+    <div id="savedSignature" class="hidden">
+
+        <p>
+            <strong>Signed By:</strong>
+            <span id="signerName"></span>
+        </p>
+
+        <p>
+            <strong>Signed At:</strong>
+            <span id="signedAt"></span>
+        </p>
+
+        <img id="signatureImage"
+             class="signature-image"
+             alt="Handover signature">
+
+    </div>
+
+</section>
+
+<!-- Signature Pad -->
+<section id="signaturePadSection" class="card hidden">
+
+    <h2>Sign Handover</h2>
+
+    <p>Please draw your signature below.</p>
+
+    <div id="signatureMessage" class="hidden"></div>
+
+    <canvas id="signatureCanvas"
+            class="signature-canvas"
+            width="600"
+            height="200">
+    </canvas>
+
+    <br><br>
+
+    <div class="actions">
+
+        <button id="clearSignatureBtn"
+                class="btn btn-secondary"
+                disabled>
+            Clear
+        </button>
+
+        <button id="saveSignatureBtn"
+                class="btn btn-success"
+                disabled>
+            Save Signature
+        </button>
+
+    </div>
+
+</section>
+
+<!-- Request Completion -->
+<section id="completionSection" class="card hidden">
+
+    <h2>Complete Request</h2>
+
+    <div id="completionMessage" class="hidden"></div>
+
+    <div id="faultActionSection" class="form-group hidden">
+
+        <label for="faultAction">Completion Action</label>
+
+        <select id="faultAction">
+            <option value="">Select action</option>
+            <option value="REPAIRED">Repaired and Returned</option>
+            <option value="WRITE_OFF">Write Off</option>
+        </select>
+
+    </div>
+
+    <button id="completeRequestBtn"
+            class="btn btn-success"
+            disabled>
+        Complete Request
+    </button>
+
+</section>
+
+<!-- Page Information -->
+<div id="pageData"
+     data-request-id="{{ request_id }}"
+     data-role="{{ session.get('role') }}">
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/request_details.js') }}"></script>
+
+{% endblock %}
