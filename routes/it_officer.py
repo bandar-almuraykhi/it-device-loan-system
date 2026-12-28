@@ -490,6 +490,21 @@ def complete_new_device_request(request_id):
                 "error": "Invalid request type for this action"
             }), 400
 
+                # Check if Request Has a Signature
+        cursor.execute(
+            """
+            SELECT id
+            FROM signatures
+            WHERE request_id = %s
+            """,
+            (request_id,)
+        )
+
+        if not cursor.fetchone():
+            return jsonify({
+                "error": "Signature is required to complete the request"
+            }), 400
+        
         # Get Request Information
         device_id = existing_request["device_id"]
         department_id = existing_request["department_id"]
@@ -657,6 +672,21 @@ def complete_fault_report(request_id):
                 "error": "Invalid request type for this action"
             }), 400
 
+                # Check if Request Has a Signature
+        cursor.execute(
+            """
+            SELECT id
+            FROM signatures
+            WHERE request_id = %s
+            """,
+            (request_id,)
+        )
+
+        if not cursor.fetchone():
+            return jsonify({
+                "error": "Signature is required to complete the request"
+            }), 400
+        
         # Get Request Information
         device_id = existing_request["device_id"]
         department_id = existing_request["department_id"]
@@ -825,6 +855,21 @@ def complete_handback_request(request_id):
                 "error": "Invalid request type for this action"
             }), 400
 
+                # Check if Request Has a Signature
+        cursor.execute(
+            """
+            SELECT id
+            FROM signatures
+            WHERE request_id = %s
+            """,
+            (request_id,)
+        )
+
+        if not cursor.fetchone():
+            return jsonify({
+                "error": "Signature is required to complete the request"
+            }), 400
+        
         # Get Request Information
         device_id = existing_request["device_id"]
         department_id = existing_request["department_id"]
