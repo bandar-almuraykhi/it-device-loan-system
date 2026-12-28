@@ -5,6 +5,7 @@ from db import get_db_connection
 from utils import role_required
 from stock import get_store_balance, get_department_balance
 from datetime import datetime
+from routes.signatures import verify_completion_signature
 
 # Create IT Officer Blueprint
 it_officer_bp = Blueprint(
@@ -490,19 +491,17 @@ def complete_new_device_request(request_id):
                 "error": "Invalid request type for this action"
             }), 400
 
-                # Check if Request Has a Signature
-        cursor.execute(
-            """
-            SELECT id
-            FROM signatures
-            WHERE request_id = %s
-            """,
-            (request_id,)
+        # Validate Completion Signature
+        signature_error = verify_completion_signature(
+            cursor,
+            request_id,
+            existing_request["request_type"],
+            existing_request["department_id"]
         )
 
-        if not cursor.fetchone():
+        if signature_error:
             return jsonify({
-                "error": "Signature is required to complete the request"
+                "error": signature_error
             }), 400
         
         # Get Request Information
@@ -672,19 +671,17 @@ def complete_fault_report(request_id):
                 "error": "Invalid request type for this action"
             }), 400
 
-                # Check if Request Has a Signature
-        cursor.execute(
-            """
-            SELECT id
-            FROM signatures
-            WHERE request_id = %s
-            """,
-            (request_id,)
+        # Validate Completion Signature
+        signature_error = verify_completion_signature(
+            cursor,
+            request_id,
+            existing_request["request_type"],
+            existing_request["department_id"]
         )
 
-        if not cursor.fetchone():
+        if signature_error:
             return jsonify({
-                "error": "Signature is required to complete the request"
+                "error": signature_error
             }), 400
         
         # Get Request Information
@@ -855,19 +852,17 @@ def complete_handback_request(request_id):
                 "error": "Invalid request type for this action"
             }), 400
 
-                # Check if Request Has a Signature
-        cursor.execute(
-            """
-            SELECT id
-            FROM signatures
-            WHERE request_id = %s
-            """,
-            (request_id,)
+        # Validate Completion Signature
+        signature_error = verify_completion_signature(
+            cursor,
+            request_id,
+            existing_request["request_type"],
+            existing_request["department_id"]
         )
 
-        if not cursor.fetchone():
+        if signature_error:
             return jsonify({
-                "error": "Signature is required to complete the request"
+                "error": signature_error
             }), 400
         
         # Get Request Information
