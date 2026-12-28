@@ -247,3 +247,31 @@ def get_current_user():
         }
     }), 200
 
+
+# Get All Departments
+@auth_bp.route("/departments", methods=["GET"])
+def get_departments():
+    connection = None
+    cursor = None
+
+    try:
+        connection = get_db_connection()
+        cursor = connection.cursor(dictionary=True)
+
+        cursor.execute(
+            "SELECT id, name FROM departments ORDER BY id"
+        )
+
+        departments = cursor.fetchall()
+
+        return jsonify({"departments": departments}), 200
+
+    except Error:
+        return jsonify({"error": "Database error"}), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if connection:
+            connection.close()

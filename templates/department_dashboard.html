@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Department Dashboard{% endblock %}
+
+{% block content %}
+
+<h1>Department Dashboard</h1>
+
+<p class="text-muted">
+    Welcome, {{ session.get("full_name") }}
+</p>
+
+<div id="dashboardMessage" class="hidden"></div>
+
+<!-- Statistics -->
+<section class="card-grid">
+
+    <div class="stat-card">
+        <h3>Total Requests</h3>
+        <p id="totalRequests">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Requests</h3>
+        <p id="pendingRequests">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Approved Requests</h3>
+        <p id="approvedRequests">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Completed Requests</h3>
+        <p id="completedRequests">0</p>
+    </div>
+
+</section>
+
+<br>
+
+<!-- Create Request Form -->
+<section class="card">
+
+    <h2>Create New Request</h2>
+
+    <div id="requestMessage" class="hidden"></div>
+
+    <form id="requestForm">
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="requestType">Request Type</label>
+
+                <select id="requestType" required>
+                    <option value="">Select request type</option>
+                    <option value="NEW_DEVICE">New Device</option>
+                    <option value="FAULT_REPORT">Fault Report</option>
+                    <option value="HANDBACK">Handback</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="device">Device</label>
+
+                <select id="device" required>
+                    <option value="">Select device</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+
+                <input type="number"
+                       id="quantity"
+                       min="1"
+                       max="10"
+                       step="1"
+                       value="1"
+                       required>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="description">Description / Justification</label>
+
+            <textarea id="description"
+                      maxlength="2000"
+                      placeholder="Enter request details"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Request
+        </button>
+
+    </form>
+
+</section>
+
+<!-- Department Requests -->
+<section class="card">
+
+    <h2>Department Requests</h2>
+
+    <!-- Search and Filters -->
+    <div class="form-row">
+
+        <div class="form-group">
+            <label for="requestSearch">Search</label>
+
+            <input type="text"
+                   id="requestSearch"
+                   placeholder="Search by ID or device">
+        </div>
+
+        <div class="form-group">
+            <label for="statusFilter">Status</label>
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="PENDING">Pending</option>
+                <option value="APPROVED">Approved</option>
+                <option value="COMPLETED">Completed</option>
+                <option value="REJECTED">Rejected</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>Device</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Rejection Reason</th>
+                    <th>Created At</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="requestsTableBody"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+<!-- Edit Request Form -->
+<section id="editRequestSection" class="card hidden">
+
+    <h2>Edit Request</h2>
+
+    <div id="editMessage" class="hidden"></div>
+
+    <form id="editRequestForm">
+
+        <input type="hidden" id="editRequestId">
+
+        <div class="form-group">
+            <label for="editQuantity">Quantity</label>
+
+            <input type="number"
+                   id="editQuantity"
+                   min="1"
+                   max="10"
+                   step="1"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="editDescription">Description</label>
+
+            <textarea id="editDescription"
+                      maxlength="2000"></textarea>
+        </div>
+
+        <div class="actions">
+
+            <button type="submit" class="btn btn-success">
+                Save Changes
+            </button>
+
+            <button type="button"
+                    id="closeEditBtn"
+                    class="btn btn-secondary">
+                Close
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- Department Devices -->
+<section class="card">
+
+    <h2>Department Devices</h2>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Model</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+
+            <tbody id="devicesTableBody"></tbody>
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/department.js') }}"></script>
+
+{% endblock %}

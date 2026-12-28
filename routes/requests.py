@@ -221,11 +221,12 @@ def get_department_requests():
 
 # Get Request Details
 @requests_bp.route("/<int:request_id>", methods=["GET"])
-@role_required("DEPARTMENT_USER")
+@login_required
 def get_request_details(request_id):
 
-    # Get Current User Department
-    department_id = session["department_id"]
+    # Get Current User Role and Department
+    role = session.get("role")
+    department_id = session.get("department_id")
 
     conn = None
     cursor = None
@@ -241,12 +242,15 @@ def get_request_details(request_id):
             SELECT requests.*,
                    devices.model,
                    devices.category,
-                   users.full_name
+                   users.full_name,
+                   departments.name AS department_name
             FROM requests
             INNER JOIN devices
                 ON requests.device_id = devices.id
             INNER JOIN users
                 ON requests.user_id = users.id
+            INNER JOIN departments
+                ON requests.department_id = departments.id
             WHERE requests.id = %s
             """,
             (request_id,)
@@ -258,8 +262,12 @@ def get_request_details(request_id):
         if not request_details:
             return jsonify({"error": "Request not found"}), 404
 
-        # Check Department Ownership
-        if request_details["department_id"] != department_id:
+        # Check User Permissions
+        if role == "DEPARTMENT_USER":
+            if request_details["department_id"] != department_id:
+                return jsonify({"error": "Forbidden"}), 403
+
+        elif role != "IT_OFFICER":
             return jsonify({"error": "Forbidden"}), 403
 
         # Get Request Status History
@@ -281,9 +289,28 @@ def get_request_details(request_id):
 
         history = cursor.fetchall()
 
+        # Get Signature Information
+        cursor.execute(
+            """
+            SELECT signatures.id,
+                   signatures.signed_at,
+                   signatures.file_size,
+                   users.full_name AS signer_name
+            FROM signatures
+            INNER JOIN users
+                ON signatures.signed_by = users.id
+            WHERE signatures.request_id = %s
+            """,
+            (request_id,)
+        )
+
+        signature = cursor.fetchone()
+
+        # Return Request Details
         return jsonify({
             "request": request_details,
-            "history": history
+            "history": history,
+            "signature": signature
         }), 200
 
     except Error:

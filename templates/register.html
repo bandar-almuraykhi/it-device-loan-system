@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Register | IT Device Loan System{% endblock %}
+
+{% block content %}
+
+<section class="card auth-card">
+
+    <h1 class="text-center">Register</h1>
+
+    <p class="text-center text-muted">
+        Create your department account.
+    </p>
+
+    <!-- Registration Message -->
+    <div id="registerMessage" class="hidden"></div>
+
+    <!-- Registration Form -->
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="fullName">Full Name</label>
+
+            <input type="text"
+                   id="fullName"
+                   maxlength="100"
+                   placeholder="Enter your full name"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+
+            <input type="email"
+                   id="email"
+                   maxlength="150"
+                   placeholder="Enter your email"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="department">Department</label>
+
+            <select id="department" required>
+                <option value="">Select your department</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   minlength="8"
+                   placeholder="At least 8 characters"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+
+            <input type="password"
+                   id="confirmPassword"
+                   placeholder="Confirm your password"
+                   required>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+            Register
+        </button>
+
+    </form>
+
+    <p class="text-center">
+        Already have an account?
+        <a href="{{ url_for('pages.login_page') }}">
+            Login
+        </a>
+    </p>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+{% endblock %}

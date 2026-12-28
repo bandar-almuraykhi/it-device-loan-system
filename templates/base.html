@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}IT Device Loan System{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header class="header">
+        <div class="header-container">
+
+            <a class="logo" href="{{ url_for('pages.home') }}">
+                IT Device Loan System
+            </a>
+
+            <nav class="navigation">
+
+                {% if session.get("user_id") %}
+
+                    <a href="{{ url_for('pages.home') }}">
+                        Dashboard
+                    </a>
+
+                    <span class="user-info">
+                        {{ session.get("full_name") }}
+                    </span>
+
+                    <button id="logoutBtn" class="btn btn-danger">
+                        Logout
+                    </button>
+
+                {% else %}
+
+                    <a href="{{ url_for('pages.login_page') }}">
+                        Login
+                    </a>
+
+                    <a href="{{ url_for('pages.register_page') }}">
+                        Register
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>IT Device Loan System &copy; 2026</p>
+    </footer>
+
+    <!-- Shared JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>
