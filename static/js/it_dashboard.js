@@ -468,6 +468,7 @@ document.getElementById("closeEditDeviceBtn")
 // Get Stock Management Elements
 const stockTableBody = document.getElementById("stockTableBody");
 const stockSearch = document.getElementById("stockSearch");
+const stockFilter = document.getElementById("stockFilter");
 const receiptForm = document.getElementById("receiptForm");
 const receiptDevice = document.getElementById("receiptDevice");
 const receiptMessage = document.getElementById("receiptMessage");
@@ -495,10 +496,24 @@ function displayStock() {
     stockTableBody.innerHTML = "";
 
     const search = stockSearch.value.trim().toLowerCase();
+    const filter = stockFilter.value;
 
+    // Filter Devices by Search and Stock Status
     const filteredDevices = stockDevices.filter(function (device) {
-        return device.model.toLowerCase().includes(search) ||
-               device.category.toLowerCase().includes(search);
+
+        const matchesSearch =
+            device.model.toLowerCase().includes(search) ||
+            device.category.toLowerCase().includes(search);
+
+        let matchesStock = true;
+
+        if (filter === "LOW_STOCK") {
+            matchesStock = device.low_stock && device.is_active;
+        } else if (filter === "IN_STOCK") {
+            matchesStock = !device.low_stock && device.is_active;
+        }
+
+        return matchesSearch && matchesStock;
     });
 
     for (const device of filteredDevices) {
@@ -622,8 +637,9 @@ receiptForm.addEventListener("submit", async function (event) {
 });
 
 
-// Stock Search Event
+// Stock Filter Events
 stockSearch.addEventListener("input", displayStock);
+stockFilter.addEventListener("change", displayStock);
 
 
 // Initialize Dashboard
