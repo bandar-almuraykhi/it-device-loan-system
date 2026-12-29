@@ -63,3 +63,17 @@ def request_details_page(request_id):
         "request_details.html",
         request_id=request_id
     )
+
+# Reports Page
+@pages_bp.route("/reports")
+def reports_page():
+
+    # Check User Authentication
+    if not session.get("user_id"):
+        return redirect(url_for("pages.login_page"))
+
+    # Restrict Access to IT Officers
+    if session.get("role") != "IT_OFFICER":
+        return redirect(url_for("pages.home"))
+
+    return render_template("reports.html")

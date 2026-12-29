@@ -6,6 +6,13 @@
 
 <h1>IT Officer Dashboard</h1>
 
+<!-- Reports Page Link -->
+<div class="actions">
+    <a href="{{ url_for('pages.reports_page') }}" class="btn btn-primary">
+        View Reports
+    </a>
+</div>
+
 <p class="text-muted">
     Welcome, {{ session.get("full_name") }}
 </p>
