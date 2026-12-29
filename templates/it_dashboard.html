@@ -242,6 +242,9 @@
 
     <h2>Store Inventory</h2>
 
+<!-- Inventory Filters -->
+<div class="form-row">
+
     <div class="form-group">
         <label for="stockSearch">Search Devices</label>
 
@@ -249,6 +252,18 @@
                id="stockSearch"
                placeholder="Search by model or category">
     </div>
+
+    <div class="form-group">
+        <label for="stockFilter">Stock Status</label>
+
+        <select id="stockFilter">
+            <option value="">All Devices</option>
+            <option value="LOW_STOCK">Low Stock</option>
+            <option value="IN_STOCK">In Stock</option>
+        </select>
+    </div>
+
+</div>
 
     <div class="table-container">
 

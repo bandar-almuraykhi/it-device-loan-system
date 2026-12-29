@@ -40,7 +40,8 @@ def get_all_requests():
             "COMPLETED", "CANCELLED"
         ]:
             return jsonify({"error": "Invalid status"}), 400
-     # Validate Department ID
+
+    # Validate Department ID
     if department_id is not None:
         try:
             department_id = int(department_id)
@@ -77,9 +78,9 @@ def get_all_requests():
         if date_from > date_to:
             return jsonify({
                 "error": "Invalid date range"
-            }), 400   
+            }), 400
 
-        # Build Base SQL Query
+    # Build Base SQL Query
     query = """
         SELECT requests.id,
                requests.request_type,
@@ -121,20 +122,28 @@ def get_all_requests():
         query += " AND requests.department_id = %s"
         params.append(department_id)
 
-    # Apply Start Date Filter
+    # Apply Start Date Filter Using Saudi Time
     if date_from is not None:
-        query += " AND DATE(requests.created_at) >= %s"
+        query += """
+            AND DATE(
+                CONVERT_TZ(requests.created_at, '+00:00', '+03:00')
+            ) >= %s
+        """
         params.append(date_from)
 
-    # Apply End Date Filter
+    # Apply End Date Filter Using Saudi Time
     if date_to is not None:
-        query += " AND DATE(requests.created_at) <= %s"
+        query += """
+            AND DATE(
+                CONVERT_TZ(requests.created_at, '+00:00', '+03:00')
+            ) <= %s
+        """
         params.append(date_to)
 
     # Order Requests by Newest First
-    query += " ORDER BY requests.id DESC"     
+    query += " ORDER BY requests.id DESC"
 
-        # Initialize Database Variables
+    # Initialize Database Variables
     conn = None
     cursor = None
 

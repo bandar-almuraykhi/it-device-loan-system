@@ -145,7 +145,7 @@ def get_store_inventory():
 
             # Check Low Stock
             device["low_stock"] = (
-                balance < device["minimum_spare_level"]
+                balance <= device["minimum_spare_level"]
             )
 
         return jsonify({"devices": devices}), 200
@@ -158,7 +158,7 @@ def get_store_inventory():
             cursor.close()
 
         if conn:
-            conn.close()      
+            conn.close()    
 
 # Get Department Devices
 @movements_bp.route("/department", methods=["GET"])

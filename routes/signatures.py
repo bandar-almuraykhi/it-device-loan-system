@@ -437,4 +437,74 @@ def verify_completion_signature(cursor, request_id,
     ):
         return "Signature integrity check failed"
 
-    return None                 
+    return None    
+
+# Prevent Signature Modification and Deletion
+@signatures_bp.route("/<int:request_id>", methods=["PUT", "PATCH", "DELETE"])
+@login_required
+def prevent_signature_changes(request_id):
+
+    role = session["role"]
+    department_id = session["department_id"]
+
+    conn = None
+    cursor = None
+
+    try:
+        # Connect to the Database
+        conn = get_db_connection()
+        cursor = conn.cursor(dictionary=True)
+
+        # Get Request Information
+        cursor.execute(
+            """
+            SELECT id, department_id
+            FROM requests
+            WHERE id = %s
+            """,
+            (request_id,)
+        )
+
+        existing_request = cursor.fetchone()
+
+        # Check if Request Exists
+        if not existing_request:
+            return jsonify({"error": "Request not found"}), 404
+
+        # Validate Access Permissions
+        if role == "DEPARTMENT_USER":
+            if existing_request["department_id"] != department_id:
+                return jsonify({"error": "Forbidden"}), 403
+
+        elif role != "IT_OFFICER":
+            return jsonify({"error": "Forbidden"}), 403
+
+        # Check if Signature Exists
+        cursor.execute(
+            """
+            SELECT id
+            FROM signatures
+            WHERE request_id = %s
+            """,
+            (request_id,)
+        )
+
+        if not cursor.fetchone():
+            return jsonify({"error": "Signature not found"}), 404
+
+        # Prevent Signature Modification and Deletion
+        return jsonify({
+            "error": "Stored signatures cannot be modified or deleted"
+        }), 409
+
+    except Error:
+        return jsonify({
+            "error": "Unable to process signature request"
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if conn:
+            conn.close()             
