@@ -9,6 +9,7 @@ from routes.requests import requests_bp
 from routes.it_officer import it_officer_bp
 from routes.signatures import signatures_bp
 from routes.pages import pages_bp
+from routes.reports import reports_bp
 
 
 # Load Environment Variables
@@ -30,6 +31,7 @@ app.register_blueprint(requests_bp)
 app.register_blueprint(it_officer_bp)
 app.register_blueprint(signatures_bp)
 app.register_blueprint(pages_bp)
+app.register_blueprint(reports_bp)
 
 
 # Run the Application
