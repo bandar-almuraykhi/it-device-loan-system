@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+
+<h1>Reports and Analytics</h1>
+
+<div class="actions">
+    <a href="{{ url_for('pages.it_dashboard') }}" class="btn btn-secondary">
+        Back to Dashboard
+    </a>
+</div>
+
+<div id="reportsMessage" class="hidden"></div>
+
+<!-- Requests Summary Report -->
+<section class="card">
+    <h2>Requests Summary</h2>
+    <p>Number of requests by type and status.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Request Type</th>
+                    <th>Status</th>
+                    <th>Total Requests</th>
+                </tr>
+            </thead>
+
+            <tbody id="requestsReportBody"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Devices by Department Report -->
+<section class="card">
+    <h2>Devices by Department</h2>
+    <p>Current device balances for each department.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Device Model</th>
+                    <th>Category</th>
+                    <th>Quantity</th>
+                </tr>
+            </thead>
+
+            <tbody id="devicesReportBody"></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Fault Reports by Department -->
+<section class="card">
+    <h2>Fault Reports by Department</h2>
+    <p>Total fault requests submitted by each department.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th>Total Faults</th>
+                </tr>
+            </thead>
+
+            <tbody id="faultsReportBody"></tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}
