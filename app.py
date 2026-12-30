@@ -55,6 +55,50 @@ def handle_method_not_allowed(error):
 
     return error
 
+# Standardize API Responses
+@app.after_request
+def standardize_api_response(response):
+
+    # Only Process API Responses
+    if not request.path.startswith("/api/"):
+        return response
+
+    # Preserve Successful Non-JSON Responses
+    if not response.is_json:
+
+        if response.status_code < 400:
+            return response
+
+        data = {"error": response.status}
+
+    else:
+        data = response.get_json()
+
+    # Standardize Successful Responses
+    if 200 <= response.status_code < 300:
+        result = {
+            "success": True,
+            "data": data
+        }
+
+    # Standardize Error Responses
+    else:
+        error_message = "Request failed"
+
+        if isinstance(data, dict):
+            error_message = data.get("error", error_message)
+
+        result = {
+            "success": False,
+            "error": error_message
+        }
+
+    # Update Response Body
+    response.set_data(app.json.dumps(result))
+    response.mimetype = "application/json"
+
+    return response
+
 # Run the Application
 if __name__ == "__main__":
     app.run(debug=True)

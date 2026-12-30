@@ -14,11 +14,13 @@ async function apiRequest(url, method = "GET", data = null) {
     const response = await fetch(url, options);
     const result = await response.json();
 
-    if (!response.ok) {
+    // Handle API Errors
+    if (!response.ok || !result.success) {
         throw new Error(result.error || "Request failed");
     }
 
-    return result;
+    // Return Response Data
+    return result.data;
 }
 
 

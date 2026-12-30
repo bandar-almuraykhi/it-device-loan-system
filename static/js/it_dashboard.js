@@ -77,7 +77,7 @@ function updateStatistics() {
         allRequests.filter(item => item.status === "COMPLETED").length;
 
     document.getElementById("lowStockDevices").textContent =
-        stockDevices.filter(device => device.low_stock && device.is_active).length;
+        stockDevices.filter(device => device.low_stock).length;
 }
 
 
@@ -508,9 +508,9 @@ function displayStock() {
         let matchesStock = true;
 
         if (filter === "LOW_STOCK") {
-            matchesStock = device.low_stock && device.is_active;
+            matchesStock = device.low_stock;
         } else if (filter === "IN_STOCK") {
-            matchesStock = !device.low_stock && device.is_active;
+            matchesStock = !device.low_stock;
         }
 
         return matchesSearch && matchesStock;
@@ -520,7 +520,7 @@ function displayStock() {
         const row = document.createElement("tr");
 
         // Highlight Low Stock Devices
-        if (device.low_stock && device.is_active) {
+        if (device.low_stock) {
             row.classList.add("low-stock");
         }
 
