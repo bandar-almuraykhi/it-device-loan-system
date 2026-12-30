@@ -39,41 +39,30 @@
 
 <br>
 
-<!-- Create Request Form -->
+<!-- New Device Request Form -->
 <section class="card">
 
-    <h2>Create New Request</h2>
+    <h2>New Device Request</h2>
 
-    <div id="requestMessage" class="hidden"></div>
+    <div id="newDeviceMessage" class="hidden"></div>
 
-    <form id="requestForm">
+    <form id="newDeviceForm">
 
         <div class="form-row">
 
             <div class="form-group">
-                <label for="requestType">Request Type</label>
+                <label for="newDevice">Device</label>
 
-                <select id="requestType" required>
-                    <option value="">Select request type</option>
-                    <option value="NEW_DEVICE">New Device</option>
-                    <option value="FAULT_REPORT">Fault Report</option>
-                    <option value="HANDBACK">Handback</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="device">Device</label>
-
-                <select id="device" required>
+                <select id="newDevice" required>
                     <option value="">Select device</option>
                 </select>
             </div>
 
             <div class="form-group">
-                <label for="quantity">Quantity</label>
+                <label for="newDeviceQuantity">Quantity</label>
 
                 <input type="number"
-                       id="quantity"
+                       id="newDeviceQuantity"
                        min="1"
                        max="10"
                        step="1"
@@ -84,15 +73,117 @@
         </div>
 
         <div class="form-group">
-            <label for="description">Description / Justification</label>
+            <label for="newDeviceDescription">Justification</label>
 
-            <textarea id="description"
+            <textarea id="newDeviceDescription"
                       maxlength="2000"
-                      placeholder="Enter request details"></textarea>
+                      placeholder="Explain why the device is needed"
+                      required></textarea>
         </div>
 
         <button type="submit" class="btn btn-primary">
-            Submit Request
+            Submit New Device Request
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- Fault Report Form -->
+<section class="card">
+
+    <h2>Fault Report</h2>
+
+    <div id="faultReportMessage" class="hidden"></div>
+
+    <form id="faultReportForm">
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="faultDevice">Device</label>
+
+                <select id="faultDevice" required>
+                    <option value="">Select device</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="faultQuantity">Quantity</label>
+
+                <input type="number"
+                       id="faultQuantity"
+                       min="1"
+                       max="10"
+                       step="1"
+                       value="1"
+                       required>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="faultDescription">Fault Description</label>
+
+            <textarea id="faultDescription"
+                      maxlength="2000"
+                      placeholder="Describe the device problem"
+                      required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-warning">
+            Submit Fault Report
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- Handback Request Form -->
+<section class="card">
+
+    <h2>Handback Request</h2>
+
+    <div id="handbackMessage" class="hidden"></div>
+
+    <form id="handbackForm">
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="handbackDevice">Device</label>
+
+                <select id="handbackDevice" required>
+                    <option value="">Select device</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="handbackQuantity">Quantity</label>
+
+                <input type="number"
+                       id="handbackQuantity"
+                       min="1"
+                       max="10"
+                       step="1"
+                       value="1"
+                       required>
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="handbackDescription">Notes (Optional)</label>
+
+            <textarea id="handbackDescription"
+                      maxlength="2000"
+                      placeholder="Enter any additional notes"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Submit Handback Request
         </button>
 
     </form>

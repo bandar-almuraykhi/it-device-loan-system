@@ -5,14 +5,25 @@ let departmentDevices = [];
 
 // Get Page Elements
 const dashboardMessage = document.getElementById("dashboardMessage");
-const requestMessage = document.getElementById("requestMessage");
-const requestForm = document.getElementById("requestForm");
-const requestType = document.getElementById("requestType");
-const deviceSelect = document.getElementById("device");
 const requestsTableBody = document.getElementById("requestsTableBody");
 const devicesTableBody = document.getElementById("devicesTableBody");
 const requestSearch = document.getElementById("requestSearch");
 const statusFilter = document.getElementById("statusFilter");
+
+// Get New Device Form Elements
+const newDeviceForm = document.getElementById("newDeviceForm");
+const newDeviceMessage = document.getElementById("newDeviceMessage");
+const newDeviceSelect = document.getElementById("newDevice");
+
+// Get Fault Report Form Elements
+const faultReportForm = document.getElementById("faultReportForm");
+const faultReportMessage = document.getElementById("faultReportMessage");
+const faultDeviceSelect = document.getElementById("faultDevice");
+
+// Get Handback Form Elements
+const handbackForm = document.getElementById("handbackForm");
+const handbackMessage = document.getElementById("handbackMessage");
+const handbackDeviceSelect = document.getElementById("handbackDevice");
 
 
 // Load Dashboard Data
@@ -53,22 +64,13 @@ function updateStatistics() {
 }
 
 
-// Load Device Options Based on Request Type
-function loadDeviceOptions() {
-    deviceSelect.innerHTML = '<option value="">Select device</option>';
+// Populate Device Select
+function populateDeviceSelect(selectElement, devices) {
 
-    let devices = [];
-
-    if (requestType.value === "NEW_DEVICE") {
-        devices = availableDevices;
-
-    } else if (requestType.value === "FAULT_REPORT" ||
-               requestType.value === "HANDBACK") {
-
-        devices = departmentDevices.filter(device => device.is_active);
-    }
+    selectElement.innerHTML = '<option value="">Select device</option>';
 
     for (const device of devices) {
+
         const option = document.createElement("option");
 
         option.value = device.id;
@@ -78,8 +80,21 @@ function loadDeviceOptions() {
             option.textContent += " (Held: " + device.quantity + ")";
         }
 
-        deviceSelect.appendChild(option);
+        selectElement.appendChild(option);
     }
+}
+
+
+// Load Device Options for All Request Forms
+function loadDeviceOptions() {
+
+    const heldDevices = departmentDevices.filter(device => device.is_active);
+
+    populateDeviceSelect(newDeviceSelect, availableDevices);
+
+    populateDeviceSelect(faultDeviceSelect, heldDevices);
+
+    populateDeviceSelect(handbackDeviceSelect, heldDevices);
 }
 
 
@@ -198,26 +213,20 @@ function displayDepartmentDevices() {
     }
 }
 
-// Create New Request
-requestForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
+// Submit Request
+async function submitRequest(form, message, type, deviceId, quantity, description) {
 
-    hideMessage(requestMessage);
-
-    const type = requestType.value;
-    const deviceId = Number(deviceSelect.value);
-    const quantity = Number(document.getElementById("quantity").value);
-    const description = document.getElementById("description").value.trim();
+    hideMessage(message);
 
     // Validate Quantity
     if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
-        showMessage(requestMessage, "Quantity must be between 1 and 10", "error");
+        showMessage(message, "Quantity must be between 1 and 10", "error");
         return;
     }
 
     // Validate Description
     if ((type === "NEW_DEVICE" || type === "FAULT_REPORT") && !description) {
-        showMessage(requestMessage, "Description is required", "error");
+        showMessage(message, "Description is required", "error");
         return;
     }
 
@@ -229,15 +238,63 @@ requestForm.addEventListener("submit", async function (event) {
             description: description
         });
 
-        showMessage(requestMessage, result.message, "success");
+        showMessage(message, result.message, "success");
 
-        requestForm.reset();
+        form.reset();
 
         await loadDashboard();
 
     } catch (error) {
-        showMessage(requestMessage, error.message, "error");
+        showMessage(message, error.message, "error");
     }
+}
+
+
+// Submit New Device Request
+newDeviceForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    await submitRequest(
+        newDeviceForm,
+        newDeviceMessage,
+        "NEW_DEVICE",
+        Number(newDeviceSelect.value),
+        Number(document.getElementById("newDeviceQuantity").value),
+        document.getElementById("newDeviceDescription").value.trim()
+    );
+});
+
+
+// Submit Fault Report
+faultReportForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    await submitRequest(
+        faultReportForm,
+        faultReportMessage,
+        "FAULT_REPORT",
+        Number(faultDeviceSelect.value),
+        Number(document.getElementById("faultQuantity").value),
+        document.getElementById("faultDescription").value.trim()
+    );
+});
+
+
+// Submit Handback Request
+handbackForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    await submitRequest(
+        handbackForm,
+        handbackMessage,
+        "HANDBACK",
+        Number(handbackDeviceSelect.value),
+        Number(document.getElementById("handbackQuantity").value),
+        document.getElementById("handbackDescription").value.trim()
+    );
 });
 
 
@@ -339,8 +396,6 @@ async function cancelRequest(requestId) {
 
 
 // Handle Dashboard Events
-requestType.addEventListener("change", loadDeviceOptions);
-
 requestSearch.addEventListener("input", displayRequests);
 
 statusFilter.addEventListener("change", displayRequests);
